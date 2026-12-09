@@ -73,7 +73,7 @@ function fglsw_shortcode() {
     <section class="fglsw" aria-label="<?php echo esc_attr( $heading ?: 'Stations' ); ?>" id="<?php echo esc_attr( $id ); ?>">
         <?php if ( $heading ) : ?>
             <div class="section-heading fglsw-heading">
-                <h2><?php echo esc_html( $heading ); ?></h2>
+                <h2><span class="fa-solid fa-train" aria-hidden="true"></span> <?php echo esc_html( $heading ); ?></h2>
             </div>
         <?php endif; ?>
         <div class="fglsw-stage">
