@@ -60,8 +60,7 @@ get_header();
                         if ($count < count($videos_archive)) {
                             $videos_list_html .= '<div class="item">';
                             $video_id = $videos_archive[$count]->ID;
-                            $media_thumb = get_field("media_thumb", $video_id);
-                            $video_thumb = has_post_thumbnail($video_id) ? get_the_post_thumbnail($video_id) : wp_get_attachment_image($media_thumb["ID"]);
+                            $video_thumb = foothill_gold_line_video_thumbnail($video_id);
                             $media_url = get_field("media_url", $video_id);
                             $video_title = get_the_title($video_id);
                             $video_date = get_the_date('', $video_id);

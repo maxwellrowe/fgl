@@ -10,8 +10,7 @@
 <li class="item">
     <a href="<?php echo get_field("media_url"); ?>" class="playVideo" target="_blank">
         <?php
-            $media_thumb = get_field("media_thumb");
-            $video_thumb = has_post_thumbnail(get_the_ID()) ? get_the_post_thumbnail(get_the_ID()) : wp_get_attachment_image($media_thumb["ID"]);
+            $video_thumb = foothill_gold_line_video_thumbnail(get_the_ID());
             echo $video_thumb;
         ?>
     </a>

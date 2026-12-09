@@ -262,10 +262,7 @@ endwhile;
                     <li class="item">
                         <a href="<?php echo $video_url; ?>" class="playVideo" target="_blank">
                             <?php
-                            $media_thumb = get_field("media_thumb", $video->ID);
-                            $video_thumb = has_post_thumbnail($video->ID)
-                              ? get_the_post_thumbnail($video->ID)
-                              : wp_get_attachment_image($media_thumb["ID"]);
+                            $video_thumb = foothill_gold_line_video_thumbnail($video->ID);
                             echo $video_thumb;
                             ?>
                         </a>
