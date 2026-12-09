@@ -40,14 +40,17 @@ require __DIR__ . '/header-construction_widget.php'; ?>
 							</div>
 						<?php } ?>
 						
-						<h2 class="mb-1"><?php the_field('widget_heading_copy'); ?></h2>
+						<h2 id="cnw-notices-heading"><?php echo esc_html(get_field('widget_heading_copy', $widget_id)); ?></h2>
 						<!-- If is "Active" (17) Construction Notice, Organize by City-->
 						<?php // Output all Taxonomies names with their respective items
 							$terms = get_field('widget_city', $widget_id);
                             if ($terms && !is_array($terms)) {
                                 $terms = array($terms);
                             }
-							if($terms) {
+							if($terms) { ?>
+                                <table class="cnw-notices-table" aria-labelledby="cnw-notices-heading">
+                                    <thead><tr><th scope="col">Date</th><th scope="col">Notice</th><th scope="col">PDF</th></tr></thead>
+                                <?php
 								foreach( $terms as $term ):
 							?>  
 							    <?php
@@ -58,11 +61,9 @@ require __DIR__ . '/header-construction_widget.php'; ?>
                                     $termName = $term->name;
                                     $termLocationCity = '';
                                 ?>
-								<h3 id="cnw-city-<?php echo esc_attr($term->term_id); ?>" class="cnw-city-heading"><?php echo esc_html($termName); ?></h3>
-								<table class="cnw-notices-table" aria-labelledby="cnw-city-<?php echo esc_attr($term->term_id); ?>">
-                                    <thead><tr><th scope="col">Date</th><th scope="col">Notice</th><th scope="col">PDF</th></tr></thead>
-                                    <tbody>
-									<?php   
+                                <tbody>
+                                    <tr class="cnw-city-row"><th colspan="3" scope="rowgroup"><?php echo esc_html($termName); ?></th></tr>
+                                    <?php
 									// Get the Term's City Name to later match with the location
 									$termLocation = get_field('widget_city', 'term_' . $term->term_id);
 									if(is_array($termLocation) && !empty($termLocation['city'])) {
@@ -185,8 +186,9 @@ require __DIR__ . '/header-construction_widget.php'; ?>
                                             </tr>
 										<?php } ?>
 									<?php endforeach; ?>
-								</tbody></table>
+								</tbody>
 							<?php endforeach; ?>
+						</table>
 						<?php } else { ?>
 							<p>No cities selected.</p>
 						<?php } ?>
