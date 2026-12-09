@@ -93,6 +93,7 @@ body.const-update-widget .cnw-notices-table td {
 body.const-update-widget .cnw-notices-table thead th {
     background: var(--cnw-table-header);
     font-weight: 700;
+    text-transform: uppercase;
 }
 
 body.const-update-widget .cnw-notices-table thead th:first-child {
@@ -180,6 +181,6 @@ body.const-update-widget #construction-updates-past-link {
 body.const-update-widget .cnw-notices-table .cnw-city-row th {
     padding: 8px 10px;
     background: var(--cnw-table-header);
-    color: var(--cnw-text-color);
+    color: var(--cnw-heading-color);
     font-weight: 700;
 }
