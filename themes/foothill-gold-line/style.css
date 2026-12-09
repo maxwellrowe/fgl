@@ -336,7 +336,6 @@ div#subNav.constphases-mobile-nav {
 }
 
 #videoArchiveBox .item>.playVideo>img {
-    min-width: 100%;
     min-height: 100%;
     width: auto;
     height: auto;
@@ -3703,7 +3702,7 @@ div.tabs > div.phaseTabsPanel {
     width: 24px;
     height: 24px;
     padding: 0;
-    border: 0;
+    border: 1.5px solid #fff;
     border-radius: 50%;
     background: var(--color-primary);
     color: var(--color-white);
