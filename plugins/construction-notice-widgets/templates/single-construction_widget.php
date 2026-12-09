@@ -58,8 +58,10 @@ require __DIR__ . '/header-construction_widget.php'; ?>
                                     $termName = $term->name;
                                     $termLocationCity = '';
                                 ?>
-								<h3><?php echo esc_html($termName); // Print the term name ?></h3>                          
-								<ul>
+								<h3 id="cnw-city-<?php echo esc_attr($term->term_id); ?>" class="cnw-city-heading"><?php echo esc_html($termName); ?></h3>
+								<table class="cnw-notices-table" aria-labelledby="cnw-city-<?php echo esc_attr($term->term_id); ?>">
+                                    <thead><tr><th scope="col">Date</th><th scope="col">Notice</th><th scope="col">PDF</th></tr></thead>
+                                    <tbody>
 									<?php   
 									// Get the Term's City Name to later match with the location
 									$termLocation = get_field('widget_city', 'term_' . $term->term_id);
@@ -142,15 +144,18 @@ require __DIR__ . '/header-construction_widget.php'; ?>
                                             // Support all ACF File return formats: URL, attachment ID, or array.
                                             $notice_pdf = get_field( 'construction_upload_pdf', get_the_ID() );
                                             if ( is_array( $notice_pdf ) ) {
-                                                $notice_pdf = $notice_pdf['url'] ?? '';
-                                            } elseif ( is_numeric( $notice_pdf ) ) {
+                                                $notice_pdf = $notice_pdf['url'] ?? ( $notice_pdf['ID'] ?? 0 );
+                                            }
+                                            if ( is_numeric( $notice_pdf ) ) {
                                                 $notice_pdf = wp_get_attachment_url( (int) $notice_pdf );
                                             }
                                             $notice_pdf_url = is_string( $notice_pdf ) ? esc_url( $notice_pdf, array( 'http', 'https' ) ) : '';
 
 											
 										?>      
-											<li id="noticeId<?php the_ID(); ?>" class="noticeId<?php the_ID(); ?> <?php echo esc_attr($termLocationCity); ?>" data-lat="<?php echo esc_attr($constNoticeItemLocation['lat'] ?? ''); ?>" data-lng="<?php echo esc_attr($constNoticeItemLocation['lng'] ?? ''); ?>"><a<?php if ( $notice_pdf_url ) : ?> href="<?php echo $notice_pdf_url; ?>" target="_blank" rel="noopener noreferrer"<?php endif; ?> class="const-update-widget-link"><?php the_title(); ?><?php if ( $notice_pdf_url ) : ?><span class="visually-hidden"> <?php esc_html_e( '(PDF, opens in a new tab)', 'construction-notice-widgets' ); ?></span><?php endif; ?><br /><span class="construction-notice-item-icon">
+											<tr id="noticeId<?php the_ID(); ?>" class="noticeId<?php the_ID(); ?> <?php echo esc_attr($termLocationCity); ?>" data-lat="<?php echo esc_attr($constNoticeItemLocation['lat'] ?? ''); ?>" data-lng="<?php echo esc_attr($constNoticeItemLocation['lng'] ?? ''); ?>">
+                                                <td class="cnw-date"><?php echo esc_html(get_the_date('n/j/Y')); ?></td>
+                                                <td class="cnw-notice"><a<?php if ( $notice_pdf_url ) : ?> href="<?php echo $notice_pdf_url; ?>" target="_blank" rel="noopener noreferrer"<?php endif; ?> class="const-update-widget-link"><?php the_title(); ?><?php if ( $notice_pdf_url ) : ?><span class="visually-hidden"> <?php esc_html_e( '(PDF, opens in a new tab)', 'construction-notice-widgets' ); ?></span><?php endif; ?><br /><span class="construction-notice-item-icon">
 											
 											<?php foreach ( $uniqueTerms as $theTermId ) :
                                                 $type_term = get_term( $theTermId, 'construction_type' );
@@ -173,10 +178,14 @@ require __DIR__ . '/header-construction_widget.php'; ?>
                                                     <span class="visually-hidden"><?php echo esc_html( $type_term->name ); ?></span>
                                                 </span>
                                             <?php endforeach; ?>
-											</span></a></li>   
+											</span></a></td>
+                                                <td class="cnw-download"><?php if ( $notice_pdf_url ) : ?>
+                                                    <a href="<?php echo $notice_pdf_url; ?>" target="_blank" rel="noopener noreferrer" class="cnw-download-button" aria-label="<?php echo esc_attr(sprintf('Download PDF: %s (opens in a new tab)', get_the_title())); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg></a>
+                                                <?php else : ?><span aria-label="No PDF available">—</span><?php endif; ?></td>
+                                            </tr>
 										<?php } ?>
 									<?php endforeach; ?>
-								</ul>                                              
+								</tbody></table>
 							<?php endforeach; ?>
 						<?php } else { ?>
 							<p>No cities selected.</p>

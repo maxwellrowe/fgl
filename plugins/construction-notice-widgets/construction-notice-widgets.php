@@ -58,6 +58,9 @@ function cnw_enqueue_widget_assets() {
                 '--cnw-background:' . ( $dark ? '#313984' : '#ffffff' ),
                 '--cnw-heading-color:' . ( $dark ? '#ffffff' : '#10155e' ),
                 '--cnw-text-color:' . ( $dark ? '#ffffff' : '#10155e' ),
+                '--cnw-table-header:' . ( $dark ? '#252c68' : '#f7f4ec' ),
+                '--cnw-table-stripe:' . ( $dark ? '#2b3276' : '#fbf8f0' ),
+                '--cnw-divider:' . ( $dark ? '#6870a5' : '#c2c2c2' ),
             );
             foreach ( array(
                 'widget_background_color' => '--cnw-background',

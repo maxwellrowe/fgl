@@ -15,7 +15,9 @@ body.const-update-widget {
     --cnw-heading-size: 18px;
     --cnw-text-size: 13px;
     --cnw-padding: 2rem;
-    --cnw-divider: #707070;
+    --cnw-divider: #c2c2c2;
+    --cnw-table-header: #f7f4ec;
+    --cnw-table-stripe: #fbf8f0;
     margin: 0;
     padding: 0;
     min-width: 0;
@@ -53,57 +55,87 @@ body.const-update-widget .embed-widget-logo {
 }
 
 body.const-update-widget #construction-updates h2,
-body.const-update-widget #construction-updates h3 {
-    color: var(--cnw-heading-color);
-    font-family: inherit;
+body.const-update-widget #construction-updates .cnw-city-heading {
+    margin: 1rem 0 0;
+    padding: 12px 10px;
+    border: 1px solid #10155e;
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+    background: #10155e;
+    color: #fff;
+    font-size: 14px;
+}
+
+body.const-update-widget .cnw-notices-table {
+    width: 100%;
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--cnw-divider);
+    border-spacing: 0;
+    border-collapse: separate;
+    border-radius: 0 0 9px 9px;
+    overflow: hidden;
+    table-layout: fixed;
+    color: var(--cnw-text-color);
+    font-size: var(--cnw-text-size);
+}
+
+body.const-update-widget .cnw-notices-table th,
+body.const-update-widget .cnw-notices-table td {
+    display: table-cell;
+    padding: 10px;
+    border: 0;
+    border-bottom: 1px solid var(--cnw-divider);
+    vertical-align: top;
+    text-align: left;
+    background: var(--cnw-background);
+    color: var(--cnw-text-color);
+}
+
+body.const-update-widget .cnw-notices-table thead th {
+    background: var(--cnw-table-header);
+    font-weight: 700;
+}
+
+body.const-update-widget .cnw-notices-table th:first-child {
+    width: 75px;
+}
+
+body.const-update-widget .cnw-notices-table th:last-child {
+    width: 50px;
+}
+
+body.const-update-widget .cnw-notices-table tbody tr:nth-child(even) td {
+    background: var(--cnw-table-stripe);
+}
+
+body.const-update-widget .cnw-notices-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body.const-update-widget .cnw-date {
+    font-size: 12px;
+}
+
+body.const-update-widget #construction-updates a.const-update-widget-link {
+    display: block;
+    padding: 0;
+    color: var(--cnw-text-color);
     font-weight: 700;
     line-height: 1.3;
     text-transform: none;
     text-decoration: none;
-    cursor: text;
 }
 
-body.const-update-widget #construction-updates h2 {
-    font-size: var(--cnw-heading-size);
-}
-
-body.const-update-widget #construction-updates h3 {
-    margin: 1rem 0 0;
-    padding-bottom: .5rem;
-    border-bottom: 1px solid var(--cnw-divider);
-    font-size: 1.25em;
-}
-
-body.const-update-widget #construction-updates ul {
-    margin: 0 0 1.5rem;
-    padding: 0;
-    list-style: none;
-}
-
-body.const-update-widget #construction-updates li {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-body.const-update-widget #construction-updates a.const-update-widget-link {
-    position: relative;
-    display: block;
-    min-height: 55px;
-    padding: .5rem 1.5rem .5rem .5rem;
-    border-bottom: 1px solid var(--cnw-divider);
-    color: var(--cnw-text-color);
-    text-transform: uppercase;
-    text-decoration: none;
-}
-
-body.const-update-widget a.const-update-widget-link::after {
-    content: '\203a';
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.5em;
+body.const-update-widget .cnw-download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #dec78a;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #f7f4ec 0%, #f1e6c8 90%, #e4d2a0 100%);
+    color: #10155e;
 }
 
 body.const-update-widget #construction-updates a:hover {
